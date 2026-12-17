@@ -1,0 +1,23 @@
+services:
+  navidrome:
+    # After the first successful run, replace "latest" with the version you are
+    # running (e.g. 0.xx.y) and commit, so a rebuild gives the same version.
+    image: deluan/navidrome:${NAVIDROME_VERSION:-latest}
+    container_name: navidrome
+    user: "${PUID}:${PGID}"          # must own ./data on the host
+    restart: unless-stopped
+    ports:
+      # Localhost only: nothing on the LAN can reach it.
+      # Tailscale Serve (serve.sh) is the only way in: HTTPS, tailnet only.
+      - "127.0.0.1:${NAVIDROME_PORT:-4533}:4533"
+    environment:
+      ND_SCANSCHEDULE: ${ND_SCANSCHEDULE:-1h}   # file watching does not work over NFS
+      ND_LOGLEVEL: ${ND_LOGLEVEL:-info}
+    volumes:
+      - ./data:/data                            # LOCAL disk: SQLite DB + cache (never NFS)
+      - ${MUSIC_DIR:-/mnt/music}:/music:ro      # NFS, read-only
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
