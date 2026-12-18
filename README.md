@@ -51,7 +51,3 @@ A host allows one Serve target per HTTPS port, so keep this table current.
 - **The music mount uses `x-systemd.automount`.** It mounts on first use, so a NAS outage can't block boot or Docker. If the NAS is down, the container fails to start instead of seeing an empty library. Docker doesn't retry a failed start, so run `./scripts/up.sh` once the NAS is back.
 - **Image versions are pinned in Git**, so a rebuild gives the same result. Updates are deliberate commits.
 - **No CI, runner or Ansible.** The process is manual and the setup is one idempotent script. A self-hosted runner on a home network is a risk, especially on a public repo. Revisit when there are many stacks or hosts.
-
-## License
-
-[MIT](LICENSE)
